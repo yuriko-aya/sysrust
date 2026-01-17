@@ -1,0 +1,20 @@
+[Unit]
+Description=SysRust - Linux System Control API
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/home/alice/lab/sysrust/target/release/sysrust
+Restart=on-failure
+RestartSec=5s
+
+# Security hardening
+NoNewPrivileges=false
+PrivateTmp=false  # Must be false so Unix socket is accessible
+
+# Environment
+Environment=RUST_LOG=sysrust=info,tower_http=info
+
+[Install]
+WantedBy=multi-user.target
